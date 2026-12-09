@@ -240,20 +240,31 @@ namespace UnityStandardAssets.Characters.FirstPerson
         }
 
 
-        private void OnControllerColliderHit(ControllerColliderHit hit)
-        {
-            Rigidbody body = hit.collider.attachedRigidbody;
-            //dont move the rigidbody if the character is on top of it
-            if (m_CollisionFlags == CollisionFlags.Below)
-            {
-                return;
-            }
+        //private void OnControllerColliderHit(ControllerColliderHit hit)
+        //{
+        //    Rigidbody body = hit.collider.attachedRigidbody;
+        //    //dont move the rigidbody if the character is on top of it
+        //    if (m_CollisionFlags == CollisionFlags.Below)
+        //    {
+        //        return;
+        //    }
 
-            if (body == null || body.isKinematic)
+        //    if (body == null || body.isKinematic)
+        //    {
+        //        return;
+        //    }
+        //    body.AddForceAtPosition(m_CharacterController.velocity*0.1f, hit.point, ForceMode.Impulse);
+        //}
+
+        void OnControllerColliderHit(ControllerColliderHit collision)
+        {
+            Rigidbody rb = collision.gameObject.GetComponent<Rigidbody>();
+            if (rb != null && rb.mass > 0)
             {
-                return;
+                rb.AddForce(-m_CharacterController.velocity * rb.mass, ForceMode.Impulse);
             }
-            body.AddForceAtPosition(m_CharacterController.velocity*0.1f, hit.point, ForceMode.Impulse);
         }
+
+
     }
 }
